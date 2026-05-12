@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: courserec-app
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn --chdir backend app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0

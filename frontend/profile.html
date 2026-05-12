@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — CourseRec</title>
+  <meta name="description" content="Your learning history and rating statistics on CourseRec." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <nav class="navbar">
+    <a href="/dashboard" class="nav-logo">🎓 Course<span>Rec</span></a>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <a href="/browse"    class="nav-link">Browse</a>
+      <a href="/profile"   class="nav-link active">Profile</a>
+    </div>
+    <div class="nav-user">
+      <span id="nav-name"></span>
+      <div id="nav-avatar" class="avatar">?</div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="section" style="padding-bottom:1rem; border-bottom: none">
+      <h1 style="font-size:1.5rem;font-weight:700">My <span class="text-primary">Profile</span></h1>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-header" id="profile-header">
+      <div class="loading-area" style="width:100%"><div class="spinner"></div></div>
+    </div>
+
+    <!-- Edit Personal Information -->
+    <div class="section" style="border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 2rem">
+      <div class="section-header" style="margin-bottom: 1rem">
+        <div>
+          <div class="section-title">👤 Personal Information</div>
+          <div class="section-sub">Update your contact details and display name</div>
+        </div>
+      </div>
+      <div class="card" style="padding: 1.5rem;">
+        <form id="edit-profile-form" style="max-width: 500px;">
+          <div class="form-group">
+            <label class="form-label" for="edit-fullname">Full Name</label>
+            <input id="edit-fullname" class="form-input" type="text" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-email">Email Address</label>
+            <input id="edit-email" class="form-input" type="email" required />
+          </div>
+          <div style="margin-top: 1.5rem; text-align: right;">
+            <button id="save-profile-btn" type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-strip" id="profile-stats" style="margin-bottom:2rem; display:flex; gap:1rem;"></div>
+
+    <!-- Skills & Preferences -->
+    <div class="section" style="border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 2rem">
+      <div class="section-header" style="margin-bottom: 1rem">
+        <div>
+          <div class="section-title">🎯 My Skills & Goals</div>
+          <div class="section-sub">Select technologies you know or want to learn. This instantly updates your recommendations.</div>
+        </div>
+      </div>
+      <div class="card" style="padding: 1.5rem;">
+        <div id="skills-container" class="skills-container">
+          <div class="loading-area" style="width:100%; padding:1rem"><div class="spinner" style="margin:0 auto"></div></div>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: right;">
+          <button id="save-skills-btn" class="btn btn-primary" onclick="saveSkills()">Save Preferences</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating History -->
+    <div class="section-header" style="margin-bottom: 1rem">
+      <div>
+        <div class="section-title">📚 Rating History</div>
+        <div class="section-sub">All courses you have rated</div>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:3rem">
+      <div id="history-container">
+        <div class="loading-area"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/auth.js"></script>
+<script src="/js/profile.js"></script>
+</body>
+</html>

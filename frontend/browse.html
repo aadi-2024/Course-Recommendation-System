@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Courses — CourseRec</title>
+  <meta name="description" content="Browse all software courses and rate them to improve your personalized recommendations." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <nav class="navbar">
+    <a href="/dashboard" class="nav-logo">🎓 Course<span>Rec</span></a>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link">Dashboard</a>
+      <a href="/browse"    class="nav-link active">Browse</a>
+      <a href="/profile"   class="nav-link">Profile</a>
+    </div>
+    <div class="nav-user">
+      <span id="nav-name"></span>
+      <div id="nav-avatar" class="avatar">?</div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="section" style="padding-bottom:1rem; border-bottom: none">
+      <h1 style="font-size:1.5rem;font-weight:700">Browse <span class="text-primary">All Courses</span></h1>
+      <p class="text-secondary" style="margin-top:4px;font-size:0.875rem">
+        Rate courses to personalize your recommendations.
+      </p>
+    </div>
+
+    <!-- Search + Filter -->
+    <div class="search-bar">
+      <span style="font-size:1rem">🔍</span>
+      <input id="search-input" type="text" placeholder="Search courses by name, category, instructor…" />
+    </div>
+    <div class="tabs" id="category-tabs">
+      <button class="tab-btn active" data-cat="All" onclick="filterByCategory(this,'All')">All</button>
+    </div>
+
+    <!-- Course Grid -->
+    <div id="course-grid" class="grid-3">
+      <div class="loading-area"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Rating Modal -->
+<div id="modal-backdrop" class="modal-overlay" style="display:none; opacity: 0; transition: opacity 0.2s ease">
+  <div id="modal-box" class="modal-content">
+    <button onclick="closeModal()" class="modal-close">✕</button>
+    <div id="modal-emoji" style="font-size:2rem;margin-bottom:0.8rem"></div>
+    <h2 id="modal-title" style="font-size:1.1rem;font-weight:600;margin-bottom:0.25rem"></h2>
+    <p id="modal-cat" style="font-size:0.8125rem;color:var(--text-muted);margin-bottom:1rem"></p>
+    <p id="modal-desc" style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1.25rem;line-height:1.5"></p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;font-size:0.8125rem;color:var(--text-muted)">
+      <span>👤 <span id="modal-instructor"></span></span>
+      <span>⏱️ <span id="modal-duration"></span>h</span>
+      <span>📊 <span id="modal-diff"></span></span>
+    </div>
+    
+    <div id="modal-links" style="margin-bottom: 1.5rem;">
+        <p style="font-size:0.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px">External Resources</p>
+        <div id="modal-links-container"></div>
+    </div>
+
+    <div style="margin-bottom:1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border)">
+      <p style="font-size:0.875rem; font-weight:500; color:var(--text-primary); margin-bottom:8px">Rate this course</p>
+      <div class="star-rating" id="modal-stars"></div>
+      <p id="modal-rating-label" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Click a star to rate</p>
+    </div>
+    <button id="modal-submit" class="btn btn-primary" style="width:100%" onclick="submitRating()">Submit Rating</button>
+    <p id="modal-existing" style="font-size:0.75rem;color:var(--success);margin-top:8px;text-align:center"></p>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/auth.js"></script>
+<script src="/js/browse.js"></script>
+</body>
+</html>

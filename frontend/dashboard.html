@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CourseRec</title>
+  <meta name="description" content="Your personalized software course recommendations powered by collaborative filtering." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/dashboard" class="nav-logo">🎓 Course<span>Rec</span></a>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link active">Dashboard</a>
+      <a href="/browse"    class="nav-link">Browse</a>
+      <a href="/profile"   class="nav-link">Profile</a>
+    </div>
+    <div class="nav-user">
+      <span id="nav-name" style="font-size:0.85rem;color:var(--text-secondary)"></span>
+      <div id="nav-avatar" class="avatar">?</div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Welcome -->
+    <div class="section" style="padding-bottom:1rem; border-bottom: none">
+      <h1 style="font-size:1.5rem;font-weight:700">
+        Welcome back, <span id="greet-name" class="text-primary">…</span>
+      </h1>
+      <p class="text-secondary" style="margin-top:4px;font-size:0.875rem">
+        Here are courses handpicked for you using our Hybrid AI Engine.
+      </p>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip" id="stats-strip" style="margin-bottom: 2rem;">
+      <div class="stat-box"><div class="stat-val" id="s-users">—</div><div class="stat-lbl">Learners</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-courses">—</div><div class="stat-lbl">Courses</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-interactions">—</div><div class="stat-lbl">Ratings</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-avg">—</div><div class="stat-lbl">Avg Rating</div></div>
+    </div>
+
+    <!-- Continue Learning -->
+    <div class="section" style="padding-top: 1rem; padding-bottom: 2rem; border-bottom: none;">
+      <div class="section-header" style="margin-bottom: 1.5rem">
+        <div>
+          <div class="section-title">📚 Continue Learning</div>
+          <div class="section-sub">Courses you have already started or rated</div>
+        </div>
+      </div>
+      <div id="history-grid" class="grid-3">
+        <div class="empty-state" style="grid-column: 1 / -1; padding: 2rem;"><p>You haven't rated any courses yet.</p></div>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="section" style="padding-top: 1rem;">
+      <div class="section-header" style="margin-bottom: 1.5rem">
+        <div>
+          <div class="section-title">✨ Top Picks for <span id="rec-username" class="text-primary">You</span></div>
+          <div class="section-sub">Personalized using Hybrid AI (Your Skills + Collaborative Filtering)</div>
+        </div>
+      </div>
+      <div id="rec-grid" class="grid-3">
+        <div class="loading-area" style="grid-column: 1 / -1;"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Similar Users -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">👥 Your <span>Learning Tribe</span></div>
+          <div class="section-sub">Users most similar to your taste</div>
+        </div>
+      </div>
+      <div id="similar-grid" style="display:flex;flex-direction:column;gap:10px;max-width:500px">
+        <div class="loading-area"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Popular Courses -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🔥 <span>Trending</span> Courses</div>
+          <div class="section-sub">Highly rated by the community</div>
+        </div>
+        <a href="/browse" class="btn btn-ghost btn-sm">View All →</a>
+      </div>
+      <div id="popular-grid" class="grid-4">
+        <div class="loading-area"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

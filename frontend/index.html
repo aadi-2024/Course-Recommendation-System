@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourseRec — Personalized Course Recommendations</title>
+  <meta name="description" content="Discover software courses tailored just for you using AI-powered collaborative filtering." />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .demo-hint {
+      margin-top: 2rem;
+      padding: 16px;
+      background: rgba(99, 102, 241, 0.05);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem; color: var(--text-secondary);
+    }
+    .demo-hint strong { color: var(--text-primary); display: block; margin-bottom: 8px; }
+    .demo-users { display: flex; flex-wrap: wrap; gap: 8px; }
+    .demo-chip {
+      padding: 6px 12px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
+      cursor: pointer; transition: var(--transition);
+    }
+    .demo-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .error-msg {
+      display: none; margin-top: 1rem;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--danger); font-size: 0.9rem; font-weight: 500; text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon-wrap">🎓</div>
+      <h1>Course<span>Rec</span></h1>
+      <p>Personalized Software Course Recommendations</p>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div id="fullname-group" class="form-group" style="display: none;">
+        <label class="form-label" for="fullname">Full Name</label>
+        <input id="fullname" class="form-input" type="text" placeholder="e.g. John Doe" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input id="username" class="form-input" type="text" placeholder="e.g. alice" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button id="login-btn" type="submit" class="btn btn-primary login-btn">
+        <span id="btn-text">Sign In</span>
+      </button>
+      <div id="error-msg" class="error-msg"></div>
+      
+      <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary);">
+        <span id="toggle-text">Don't have an account?</span> 
+        <a href="#" id="toggle-mode-btn" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign Up</a>
+      </div>
+    </form>
+
+    <div class="demo-hint" id="demo-hint">
+      <strong>🔑 Demo Accounts</strong> — password matches username + "123"
+      <div class="demo-users">
+        <span class="demo-chip" onclick="fillCreds('rahul')">rahul</span>
+        <span class="demo-chip" onclick="fillCreds('priya')">priya</span>
+        <span class="demo-chip" onclick="fillCreds('amit')">amit</span>
+        <span class="demo-chip" onclick="fillCreds('neha')">neha</span>
+        <span class="demo-chip" onclick="fillCreds('vikram')">vikram</span>
+        <span class="demo-chip" onclick="fillCreds('sneha')">sneha</span>
+        <span class="demo-chip" onclick="fillCreds('karan')">karan</span>
+        <span class="demo-chip" onclick="fillCreds('pooja')">pooja</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script>
+  // If already logged in, redirect
+  fetch('/api/me').then(r => { if (r.ok) location.href = '/dashboard'; });
+
+  let isSignup = false;
+  
+  document.getElementById('toggle-mode-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    isSignup = !isSignup;
+    document.getElementById('fullname-group').style.display = isSignup ? 'flex' : 'none';
+    document.getElementById('fullname').required = isSignup;
+    document.getElementById('btn-text').textContent = isSignup ? 'Create Account' : 'Sign In';
+    document.getElementById('toggle-text').textContent = isSignup ? 'Already have an account?' : 'Don\'t have an account?';
+    document.getElementById('toggle-mode-btn').textContent = isSignup ? 'Sign In' : 'Sign Up';
+    document.getElementById('demo-hint').style.display = isSignup ? 'none' : 'block';
+    document.getElementById('error-msg').style.display = 'none';
+  });
+
+  function fillCreds(name) {
+    if(isSignup) document.getElementById('toggle-mode-btn').click();
+    document.getElementById('username').value = name;
+    document.getElementById('password').value = name + '123';
+    document.getElementById('username').focus();
+  }
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn      = document.getElementById('login-btn');
+    const errDiv   = document.getElementById('error-msg');
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const fullname = document.getElementById('fullname').value.trim();
+
+    errDiv.style.display = 'none';
+    btn.disabled = true;
+    document.getElementById('btn-text').textContent = isSignup ? 'Creating Account…' : 'Signing in…';
+
+    const endpoint = isSignup ? '/api/register' : '/api/login';
+    const payload  = isSignup ? { username, password, full_name: fullname } : { username, password };
+
+    try {
+      const res  = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        credentials: 'include',
+      });
+      const data = await res.json();
+      if (res.ok) {
+        location.href = isSignup ? '/profile' : '/dashboard'; // Redirect to profile to set skills if signing up
+      } else {
+        errDiv.textContent  = data.error || (isSignup ? 'Registration failed.' : 'Login failed.');
+        errDiv.style.display = 'block';
+      }
+    } catch {
+      errDiv.textContent  = 'Server unreachable. Is Flask running?';
+      errDiv.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      document.getElementById('btn-text').textContent = isSignup ? 'Create Account' : 'Sign In';
+    }
+  });
+</script>
+</body>
+</html>
